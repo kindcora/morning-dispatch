@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE MORNING DISPATCH — Global News & Tech Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      /* EDITION 1: SWISS BROADSHEET PAPER (Warm Newsprint + Carbon Ink + Vermilion) */
+      --bg-page: #f2ece1;
+      --bg-sheet: #faf6ee;
+      --bg-tint: #ebe3d3;
+      --bg-invert: #141311;
+      --text-invert: #faf6ee;
+
+      --ink-primary: #141311;
+      --ink-secondary: #4a463f;
+      --ink-muted: #6e685e;
+
+      --rule-strong: #141311;
+      --rule-subtle: #d4cbb9;
+
+      --signal: #d9381e;
+      --signal-soft: rgba(217, 56, 30, 0.11);
+      --pine: #145c43;
+      --pine-soft: rgba(20, 92, 67, 0.11);
+      --cobalt: #1d4ed8;
+      --cobalt-soft: rgba(29, 78, 216, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.12);
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-edition="terminal"] {
+      /* EDITION 2: OBSIDIAN EDITORIAL TERMINAL */
+      --bg-page: #0a0a0b;
+      --bg-sheet: #111113;
+      --bg-tint: #19191d;
+      --bg-invert: #f2efe9;
+      --text-invert: #0a0a0b;
+
+      --ink-primary: #f2efe9;
+      --ink-secondary: #a6a29a;
+      --ink-muted: #78746d;
+
+      --rule-strong: #38383f;
+      --rule-subtle: #222227;
+
+      --signal: #ff5a1f;
+      --signal-soft: rgba(255, 90, 31, 0.15);
+      --pine: #2ce89a;
+      --pine-soft: rgba(44, 232, 154, 0.13);
+      --cobalt: #60a5fa;
+      --cobalt-soft: rgba(96, 165, 250, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
+    }
+
+    /* Subtle newsprint paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; touch-action: manipulation; }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 1200;
+      background: var(--signal);
+      color: #fff;
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Top Reading Progress Hairline */
+    .progress-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 1000;
+      background: transparent;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--signal);
+      transition: width 0.08s linear;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+    .icon-sm { width: 14px; height: 14px; }
+
+    /* LIVE WIRE TICKER */
+    .wire-bar {
+      background: var(--bg-invert);
+      color: var(--text-invert);
+      border-bottom: 1px solid var(--rule-strong);
+      display: flex;
+      align-items: center;
+      height: 36px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      overflow: hidden;
+    }
+
+    .wire-badge {
+      background: var(--signal);
+      color: #ffffff;
+      height: 100%;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: blink 1.4s infinite ease-in-out;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .wire-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .wire-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      padding-left: 24px;
+      animation: ticker 58s linear infinite;
+    }
+    .wire-track.paused,
+    .wire-viewport:hover .wire-track,
+    .wire-viewport:focus-within .wire-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .wire-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wire-item:hover { text-decoration: underline; }
+    .wire-src {
+      color: var(--signal);
+      font-weight: 600;
+    }
+    [data-edition="paper"] .wire-src { color: #ff7a63; }
+
+    .wire-pause-btn {
+      height: 100%;
+      padding: 0 12px;
+      border: none;
+      border-left: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: inherit;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .wire-pause-btn:hover { opacity: 0.8; }
+
+    /* NEWSPAPER SHEET CONTAINER */
+    .broadsheet {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+    @media (max-width: 680px) {
+      .broadsheet { padding: 0 14px 56px; }
+    }
+
+    /* TOP META DATELINE */
+    .dateline-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dateline-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* GRAND EDITORIAL MASTHEAD */
+    .masthead {
+      padding: 22px 0 20px;
+      border-bottom: 3px double var(--rule-strong);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 20px;
+    }
+    @media (max-width: 980px) {
+      .masthead {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+    }
+
+    .masthead-brand h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+    }
+
+    .masthead-brand h1 em {
+      font-style: italic;
+      color: var(--signal);
+    }
+
+    .masthead-sub {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    /* Tactile Controls */
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented-switch {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-sheet);
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      padding: 0 11px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--rule-subtle);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: var(--bg-sheet);
+    }
+
+    .tactile-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-sheet);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .tactile-btn:hover:not(:disabled) {
+      background: var(--ink-primary);
+      color: var(--bg-sheet);
+    }
+    .tactile-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .tactile-btn-signal {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #ffffff;
+    }
+    .tactile-btn-signal:hover:not(:disabled) {
+      opacity: 0.9;
+      background: var(--signal);
+      color: #ffffff;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinning { animation: spin 0.8s linear infinite; }
+
+    /* COMMAND & TOPIC RADAR BAR */
+    .command-deck {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .radar-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .radar-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-right: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .topic-chip {
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--rule-subtle);
+      background: var(--bg-sheet);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s var(--ease);
+    }
+    .topic-chip:hover {
+      border-color: var(--rule-strong);
+      background: var(--bg-tint);
+    }
+    .topic-chip.active {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #ffffff;
+    }
+    .topic-count {
+      opacity: 0.68;
+      font-size: 0.68rem;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 280px;
+    }
+    @media (max-width: 768px) {
+      .search-box-wrap { width: 100%; }
+    }
+
+    .search-field {
+      width: 100%;
+      min-height: 38px;
+      padding: 6px 34px 6px 32px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-sheet);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .search-field::placeholder { color: var(--ink-muted); }
+    .search-icon-pos {
+      position: absolute;
+      left: 10px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border: 1px solid var(--rule-subtle);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+    }
+
+    /* SECTION DESK NAV */
+    .desk-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--bg-sheet);
+    }
+
+    .desk-tab {
+      min-height: 44px;
+      padding: 0 18px;
+      border: none;
+      border-right: 1px solid var(--rule-subtle);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s var(--ease);
+    }
+    .desk-tab:hover {
+      color: var(--ink-primary);
+      background: var(--bg-tint);
+    }
+    .desk-tab[aria-selected="true"] {
+      background: var(--ink-primary);
+      color: var(--bg-sheet);
+    }
+
+    /* FRONT PAGE 3-COLUMN ARCHITECTURAL GRID */
+    .frontpage-grid {
+      display: grid;
+      grid-template-columns: 335px minmax(0, 1fr) 360px;
+      border-left: 1px solid var(--rule-strong);
+      border-right: 1px solid var(--rule-strong);
+      border-bottom: 2px solid var(--rule-strong);
+      background: var(--bg-sheet);
+    }
+
+    @media (max-width: 1220px) {
+      .frontpage-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .col-center {
+        grid-column: 1 / -1;
+        order: -1;
+        border-bottom: 1px solid var(--rule-strong);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .frontpage-grid {
+        grid-template-columns: 1fr;
+      }
+      .col-left, .col-center, .col-right {
+        border-right: none !important;
+        border-bottom: 1px solid var(--rule-strong);
+      }
+    }
+
+    .col-left { border-right: 1px solid var(--rule-strong); }
+    .col-center {
+      border-right: 1px solid var(--rule-strong);
+      padding: 26px 30px;
+    }
+    @media (max-width: 680px) {
+      .col-center { padding: 20px 16px; }
+    }
+
+    .col-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--bg-tint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .col-kicker {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* CENTER HERO COVER STORY */
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--signal);
+      margin-bottom: 10px;
+    }
+
+    .cover-headline {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.05rem, 3.3vw, 3.2rem);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+    .cover-headline a:hover { color: var(--signal); }
+
+    .cover-lead {
+      font-size: 1.04rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      max-width: 66ch;
+    }
+
+    .cover-byline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* 30-SECOND EXECUTIVE BRIEF BOX */
+    .exec-box {
+      margin: 22px 0;
+      padding: 18px 20px;
+      background: var(--bg-tint);
+      border-left: 4px solid var(--signal);
+    }
+
+    .exec-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--signal);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .exec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exec-list li {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      padding-left: 16px;
+      position: relative;
+    }
+    .exec-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--signal);
+    }
+
+    /* Secondary Center Stories */
+    .sub-feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding-top: 6px;
+    }
+    @media (max-width: 680px) {
+      .sub-feature-grid { grid-template-columns: 1fr; }
+    }
+
+    .sub-story {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule-subtle);
+    }
+
+    .sub-story h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.42rem;
+      line-height: 1.18;
+    }
+    .sub-story h3 a:hover { color: var(--signal); }
+
+    .sub-story p {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* LEFT COLUMN: RANKED HACKER NEWS */
+    .hn-rank-item {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule-subtle);
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 10px;
+      transition: background-color 0.15s var(--ease);
+    }
+    .hn-rank-item:hover { background: var(--bg-tint); }
+    .hn-rank-item:last-child { border-bottom: none; }
+
+    .rank-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.75rem;
+      line-height: 0.95;
+      color: var(--signal);
+    }
+
+    .hn-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.38;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .hn-item-title:hover { color: var(--signal); }
+
+    .score-meter {
+      height: 3px;
+      background: var(--rule-subtle);
+      margin-bottom: 7px;
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      background: var(--signal);
+    }
+
+    .mono-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    .comment-pill {
+      padding: 1px 6px;
+      border: 1px solid var(--rule-subtle);
+      color: var(--ink-secondary);
+    }
+    .comment-pill:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+
+    /* RIGHT COLUMN: GITHUB OPEN SOURCE CONSOLE */
+    .lang-bar { display: flex; gap: 4px; }
+
+    .lang-btn {
+      padding: 2px 7px;
+      border: 1px solid var(--rule-subtle);
+      background: var(--bg-sheet);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: var(--bg-sheet);
+      border-color: var(--ink-primary);
+    }
+
+    .repo-row {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule-subtle);
+      transition: background-color 0.15s var(--ease);
+    }
+    .repo-row:hover { background: var(--bg-tint); }
+    .repo-row:last-child { border-bottom: none; }
+
+    .repo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .repo-name {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .repo-name:hover { color: var(--signal); }
+
+    .repo-desc {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .velocity-tag {
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    /* BELOW THE FOLD: FULL NEWSROOM DESKS */
+    .newsroom-section {
+      margin-top: 32px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-sheet);
+    }
+
+    .newsroom-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--bg-tint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .newsroom-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .source-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .src-chip {
+      padding: 4px 10px;
+      border: 1px solid var(--rule-subtle);
+      background: var(--bg-sheet);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .src-chip.active {
+      background: var(--ink-primary);
+      color: var(--bg-sheet);
+      border-color: var(--ink-primary);
+    }
+
+    .editorial-stream {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 900px) {
+      .editorial-stream { grid-template-columns: 1fr; }
+    }
+
+    .stream-card {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--rule-subtle);
+      border-right: 1px solid var(--rule-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.15s var(--ease);
+    }
+    .stream-card:hover { background: var(--bg-tint); }
+    .stream-card.is-read .stream-headline { opacity: 0.56; }
+
+    .stream-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .src-badge-world { color: var(--pine); font-weight: 600; }
+    .src-badge-tech { color: var(--cobalt); font-weight: 600; }
+
+    .stream-headline {
+      font-family: var(--font-display);
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.36;
+      letter-spacing: -0.01em;
+    }
+    .stream-headline:hover { color: var(--signal); }
+
+    .stream-excerpt {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .mini-btns {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 3px 8px;
+      border: 1px solid var(--rule-subtle);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink-primary);
+    }
+    .mini-btn.saved {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* SLIDE-OVER QUICK READER DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(10, 10, 11, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .reader-drawer {
+      width: 100%;
+      max-width: 540px;
+      height: 100%;
+      background: var(--bg-sheet);
+      border-left: 2px solid var(--rule-strong);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .drawer-headline {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 2.2rem;
+      line-height: 1.12;
+      margin: 14px 0 18px;
+    }
+
+    .drawer-body {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+      padding: 18px 0;
+      border-top: 1px solid var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    /* TELEGRAM MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(10, 10, 11, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-sheet);
+      border: 2px solid var(--rule-strong);
+      padding: 26px;
+      box-shadow: 10px 10px 0 var(--rule-strong);
+    }
+
+    .modal-box h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 2rem;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .field-block { margin-top: 14px; }
+    .field-block label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .field-block input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .empty-panel {
+      padding: 48px 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 900;
+      background: var(--bg-invert);
+      color: var(--text-invert);
+      border: 1px solid var(--signal);
+      padding: 11px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: none;
+    }
+    .toast-banner.show { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .wire-track { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainDesk" class="skip-link" id="skipLink">Skip to front page</a>
+
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- SVG SPRITE -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-arrow-tr" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+  </svg>
+
+  <!-- BREAKING GLOBAL WIRE TICKER -->
+  <div class="wire-bar" role="region" aria-label="Live Global Wire">
+    <div class="wire-badge">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span id="wireBadgeTxt">LIVE WIRE</span>
+    </div>
+    <div class="wire-viewport">
+      <div class="wire-track" id="wireTrack">
+        <span>Connecting to BBC World, The Guardian, Al Jazeera, NYT, Hacker News, The Verge, Ars Technica & GitHub...</span>
+      </div>
+    </div>
+    <button type="button" class="wire-pause-btn" id="wirePauseBtn" aria-pressed="false">PAUSE</button>
+  </div>
+
+  <div class="broadsheet">
+    <!-- TOP EDITION DATELINE -->
+    <div class="dateline-strip">
+      <div class="dateline-group">
+        <span id="issueLabel">ISSUE NO. 331 // RUST + AXUM ENGINE</span>
+        <span id="liveChrono">--:--:--</span>
+      </div>
+      <div class="dateline-group">
+        <span id="syncMeta">SYNCING 11 INTERNATIONAL SOURCES...</span>
+      </div>
+    </div>
+
+    <!-- GRAND EDITORIAL MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-brand">
+        <h1>The Morning <em>Dispatch.</em></h1>
+        <p class="masthead-sub" id="greetingLine">MORNING EDITION — GLOBAL AFFAIRS, ENGINEERING & OPEN-SOURCE INTELLIGENCE</p>
+      </div>
+
+      <div class="studio-controls">
+        <!-- Language Toggle (English Primary) -->
+        <div class="segmented-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="seg-btn" id="langEnBtn" aria-pressed="true">EN</button>
+          <button type="button" class="seg-btn" id="langViBtn" aria-pressed="false">VI</button>
+        </div>
+
+        <!-- Theme Edition Toggle -->
+        <div class="segmented-switch" role="group" aria-label="Edition Style">
+          <button type="button" class="seg-btn" id="edPaperBtn" aria-pressed="true">Paper</button>
+          <button type="button" class="seg-btn" id="edTermBtn" aria-pressed="false">Terminal</button>
+        </div>
+
+        <button type="button" class="tactile-btn" id="refreshBtn" title="Refresh feeds (Shortcut: R)">
+          <svg class="icon icon-sm" id="refreshIcon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          <span id="refreshText">Refresh</span>
+        </button>
+
+        <button type="button" class="tactile-btn tactile-btn-signal" id="openTgBtn">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-send"/></svg>
+          <span>Telegram</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TOPIC RADAR & INSTANT SEARCH -->
+    <div class="command-deck">
+      <div class="radar-wrap" id="topicRadar">
+        <span class="radar-label">● HOT RADAR:</span>
+      </div>
+
+      <div class="search-box-wrap">
+        <svg class="icon icon-sm search-icon-pos" aria-hidden="true"><use href="#i-search"/></svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-field"
+          placeholder="Filter headlines, repos, sources..."
+          aria-label="Filter headlines, repositories, and sources"
+        />
+        <span class="search-kbd" id="searchKbd" aria-hidden="true">/</span>
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+
+    <!-- DESK TABS -->
+    <nav class="desk-tabs" role="tablist" aria-label="Editorial Desks" id="deskTabs">
+      <button type="button" class="desk-tab" role="tab" aria-selected="true" data-desk="frontpage">
+        <span id="tabFrontTxt">01. Front Page</span>
+      </button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="world">
+        <span id="tabWorldTxt">02. World</span> (<span id="cWorld">0</span>)
+      </button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="tech">
+        <span id="tabTechTxt">03. Tech Desk</span> (<span id="cTech">0</span>)
+      </button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="hn">
+        <span id="tabHnTxt">04. Hacker News</span> (<span id="cHn">0</span>)
+      </button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="gh">
+        <span id="tabGhTxt">05. GitHub</span> (<span id="cGh">0</span>)
+      </button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="saved">
+        <span id="tabSavedTxt">06. Saved</span> (<span id="cSaved">0</span>)
+      </button>
+    </nav>
+
+    <!-- MAIN NEWSPAPER BODY -->
+    <main id="mainDesk" tabindex="-1">
+      <div class="empty-panel" id="initialLoadingTxt">TYPESETTING TODAY'S EDITION...</div>
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER QUICK READER DRAWER -->
+  <div class="drawer-backdrop" id="readerBackdrop">
+    <aside class="reader-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="cover-kicker" id="drawerSource">SOURCE</span>
+          <button type="button" class="tactile-btn" id="closeDrawerBtn">CLOSE [ESC]</button>
+        </div>
+        <h2 class="drawer-headline" id="drawerTitle">Headline</h2>
+        <div class="drawer-body" id="drawerSummary"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:20px">
+        <a id="drawerOrigLink" href="#" target="_blank" rel="noopener" class="tactile-btn tactile-btn-signal">
+          <span id="drawerOpenTxt">READ FULL ARTICLE</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-tr"/></svg>
+        </a>
+        <button type="button" class="tactile-btn" id="drawerCopyBtn">COPY LINK</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TELEGRAM DISPATCH MODAL -->
+  <div class="modal-backdrop" id="tgBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="tgTitle">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <h2 id="tgTitle">Dispatch to Telegram</h2>
+        <button type="button" class="mini-btn" id="closeTgBtn" aria-label="Close">✕</button>
+      </div>
+      <p id="tgDesc" style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px">
+        Send a formatted HTML digest of today's top World News, Hacker News, Tech Desk, and GitHub Trending directly to your Telegram chat.
+      </p>
+
+      <div id="tgMsg" style="margin-top:12px;font-family:var(--font-mono);font-size:0.76rem;color:var(--signal)"></div>
+
+      <form id="tgForm">
+        <div class="field-block">
+          <label for="tgToken" id="tgTokenLbl">Bot Token (@BotFather)</label>
+          <input type="password" id="tgToken" placeholder="Leave blank if configured in .env" />
+        </div>
+        <div class="field-block">
+          <label for="tgChat" id="tgChatLbl">Chat ID (@userinfobot)</label>
+          <input type="text" id="tgChat" placeholder="e.g. 123456789" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
+          <button type="button" class="tactile-btn" id="cancelTgBtn">CANCEL</button>
+          <button type="submit" class="tactile-btn tactile-btn-signal" id="submitTgBtn">SEND DISPATCH</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        docTitle: 'THE MORNING DISPATCH — Global News & Tech Intelligence',
+        skip: 'Skip to front page',
+        wireBadge: 'LIVE WIRE',
+        pause: 'PAUSE',
+        resume: 'RESUME',
+        issue: 'ISSUE NO. 331 // RUST + AXUM ENGINE',
+        morningEd: 'MORNING EDITION — GLOBAL AFFAIRS, ENGINEERING & OPEN-SOURCE INTELLIGENCE',
+        afternoonEd: 'AFTERNOON EDITION — GLOBAL AFFAIRS, ENGINEERING & OPEN-SOURCE INTELLIGENCE',
+        eveningEd: 'EVENING EDITION — GLOBAL AFFAIRS, ENGINEERING & OPEN-SOURCE INTELLIGENCE',
+        paper: 'Paper',
+        terminal: 'Terminal',
+        refresh: 'Refresh',
+        loading: 'LOADING',
+        syncing: 'SYNCING 11 INTERNATIONAL SOURCES...',
+        dispatches: 'DISPATCHES // UPDATED',
+        radar: '● HOT RADAR:',
+        allTopics: 'All topics',
+        clearFilter: '✕ Clear',
+        searchPlaceholder: 'Filter headlines, repos, sources...',
+        tabFront: '01. Front Page',
+        tabWorld: '02. World',
+        tabTech: '03. Tech Desk',
+        tabHn: '04. Hacker News',
+        tabGh: '05. GitHub',
+        tabSaved: '06. Saved',
+        hnHeader: 'HACKER NEWS RANKING',
+        hnSub: 'TOP VOTED',
+        comments: 'comments',
+        noHn: 'No discussions match the current filter.',
+        leadKicker: '● LEAD DISPATCH',
+        published: 'PUBLISHED:',
+        execTitle: '⚡ 30-SECOND EXECUTIVE BRIEF',
+        execRight: '4 PILLARS',
+        ghHeader: 'OPEN-SOURCE TRENDING',
+        noGh: 'No repositories match the current filter.',
+        worldWireTitle: 'World Wire',
+        worldAllTitle: 'Complete World Wire',
+        techDeskTitle: 'Global Tech Desk',
+        techAllTitle: 'Complete Global Tech Desk',
+        allSources: 'All Sources',
+        noArticles: 'No articles match the current filter.',
+        quickRead: 'QUICK READ',
+        save: '☆ SAVE',
+        saved: '★ SAVED',
+        openOrig: 'ORIGINAL',
+        savedArchiveTitle: 'Saved Reading List',
+        emptySaved: 'Your reading list is empty. Click [☆ SAVE] on any story or repository to keep it here.',
+        closeEsc: 'CLOSE [ESC]',
+        readFull: 'READ FULL ARTICLE',
+        copyLink: 'COPY LINK',
+        copied: 'Article link copied to clipboard',
+        removedSave: 'Removed from Saved list',
+        addedSave: '★ Saved to reading list',
+        refreshedToast: 'Updated live feeds from 11 global sources',
+        noSummaryFallback: 'Direct link dispatch from source. Click the button below to read the full article in a new tab.',
+        tgTitle: 'Dispatch to Telegram',
+        tgDesc: 'Send a formatted HTML digest of today’s top World News, Hacker News, Tech Desk, and GitHub Trending directly to your Telegram chat.',
+        tgTokenPh: 'Leave blank if configured in .env',
+        tgChatPh: 'e.g. 123456789',
+        cancel: 'CANCEL',
+        sendDispatch: 'SEND DISPATCH',
+        sending: 'SENDING...',
+        today: 'Today'
+      },
+      vi: {
+        docTitle: 'THE MORNING DISPATCH — Bản Tin Quốc Tế & Công Nghệ',
+        skip: 'Chuyển tới trang nhất',
+        wireBadge: 'TIN NÓNG',
+        pause: 'TẠM DỪNG',
+        resume: 'TIẾP TỤC',
+        issue: 'ẤN BẢN SỐ 331 // RUST + AXUM ENGINE',
+        morningEd: 'ẤN BẢN BUỔI SÁNG — TIN QUỐC TẾ, KỸ THUẬT & MÃ NGUỒN MỞ TOÀN CẦU',
+        afternoonEd: 'ẤN BẢN BUỔI CHIỀU — TIN QUỐC TẾ, KỸ THUẬT & MÃ NGUỒN MỞ TOÀN CẦU',
+        eveningEd: 'ẤN BẢN BUỔI TỐI — TIN QUỐC TẾ, KỸ THUẬT & MÃ NGUỒN MỞ TOÀN CẦU',
+        paper: 'Giấy Báo',
+        terminal: 'Terminal',
+        refresh: 'Làm mới',
+        loading: 'ĐANG TẢI',
+        syncing: 'ĐANG ĐỒNG BỘ 11 NGUỒN QUỐC TẾ...',
+        dispatches: 'BẢN TIN // CẬP NHẬT',
+        radar: '● RADAR NÓNG:',
+        allTopics: 'Tất cả chủ đề',
+        clearFilter: '✕ Bỏ lọc',
+        searchPlaceholder: 'Lọc tiêu đề, tên repo, hãng tin...',
+        tabFront: '01. Trang Nhất',
+        tabWorld: '02. Thế Giới',
+        tabTech: '03. Tech Quốc Tế',
+        tabHn: '04. Hacker News',
+        tabGh: '05. GitHub',
+        tabSaved: '06. Lưu Trữ',
+        hnHeader: 'XẾP HẠNG HACKER NEWS',
+        hnSub: 'ĐIỂM CAO',
+        comments: 'thảo luận',
+        noHn: 'Không có thảo luận khớp bộ lọc.',
+        leadKicker: '● TIÊU ĐIỂM TOÀN CẦU',
+        published: 'XUẤT BẢN:',
+        execTitle: '⚡ ĐIỂM NHANH 30 GIÂY',
+        execRight: '4 TRỤ CỘT',
+        ghHeader: 'MÃ NGUỒN MỞ TRENDING',
+        noGh: 'Không có repository khớp bộ lọc.',
+        worldWireTitle: 'Bàn Tin Thế Giới (World Wire)',
+        worldAllTitle: 'Toàn Bộ Tin Thế Giới',
+        techDeskTitle: 'Bàn Tin Công Nghệ Quốc Tế',
+        techAllTitle: 'Toàn Bộ Tin Công Nghệ Quốc Tế',
+        allSources: 'Tất cả nguồn',
+        noArticles: 'Không có bài báo nào khớp bộ lọc hiện tại.',
+        quickRead: 'ĐỌC NHANH',
+        save: '☆ LƯU',
+        saved: '★ ĐÃ LƯU',
+        openOrig: 'MỞ GỐC',
+        savedArchiveTitle: 'Kho Lưu Trữ Cá Nhân',
+        emptySaved: 'Kho lưu trữ đang trống. Nhấn [☆ LƯU] ở bất kỳ tin hoặc repo nào để giữ lại đọc sau.',
+        closeEsc: 'ĐÓNG [ESC]',
+        readFull: 'ĐỌC BÀI GỐC ĐẦY ĐỦ',
+        copyLink: 'SAO CHÉP LINK',
+        copied: 'Đã sao chép liên kết bài viết',
+        removedSave: 'Đã xóa khỏi mục Lưu trữ',
+        addedSave: '★ Đã lưu vào kho đọc sau',
+        refreshedToast: 'Đã làm mới dữ liệu từ 11 nguồn quốc tế',
+        noSummaryFallback: 'Bài viết liên kết trực tiếp từ nguồn gốc. Nhấn nút bên dưới để đọc toàn văn trên tab mới.',
+        tgTitle: 'Gửi Ấn Bản Qua Telegram',
+        tgDesc: 'Đóng gói Top Tin Quốc Tế, Hacker News, Tech RSS & GitHub Trending thành bản tin HTML sắc nét gửi thẳng vào Telegram của bạn.',
+        tgTokenPh: 'Để trống nếu đã khai báo trong .env',
+        tgChatPh: 'VD: 123456789',
+        cancel: 'HỦY',
+        sendDispatch: 'PHÁT BẢN TIN NGAY',
+        sending: 'ĐANG GỬI...',
+        today: 'Hôm nay'
+      }
+    };
+
+    const TOPIC_SYNONYMS = {
+      'AI & LLM': [' ai ', 'llm', 'openai', 'claude', 'anthropic', 'gemini', 'gpt', 'agent'],
+      'Security': ['security', 'cyber', 'hack', 'breach', 'vulnerability', 'incident', 'exploit'],
+      'Rust': ['rust', 'cargo', 'crate'],
+      'Python': ['python', 'pytorch'],
+      'Chip & GPU': ['nvidia', 'chip', 'semiconductor', 'gpu', 'intel', 'amd', 'tsmc'],
+      'Geopolitics': ['trump', 'ukraine', 'russia', 'china', 'israel', 'gaza', 'eu ', 'nato', 'tariff'],
+      'Open Source': ['open-source', 'open source', 'github', 'linux', 'cli'],
+      'Cloud & Infra': ['cloud', 'aws', 'kubernetes', 'docker', 'database', 'postgres', 'server'],
+      'Apple & Mobile': ['apple', 'iphone', 'ios', 'android', 'google'],
+      'Web & Browser': ['browser', 'chrome', 'typescript', 'react', 'web']
+    };
+
+    const state = {
+      data: null,
+      lang: localStorage.getItem('md_lang') || 'en', // English Primary
+      edition: localStorage.getItem('md_edition') || 'paper',
+      desk: 'frontpage',
+      search: '',
+      activeTopic: '',
+      worldSrc: 'ALL',
+      techSrc: 'ALL',
+      ghLang: 'all',
+      saved: JSON.parse(localStorage.getItem('mb_saved') || '[]'),
+      readUrls: JSON.parse(localStorage.getItem('mb_read') || '[]')
+    };
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function localizeRelative(str) {
+      if (!str) return '';
+      if (state.lang === 'en') {
+        return str
+          .replace('vừa xong', 'just now')
+          .replace(/(\d+)\s*phút trước/, '$1m ago')
+          .replace(/(\d+)\s*giờ trước/, '$1h ago')
+          .replace(/(\d+)\s*ngày trước/, '$1d ago')
+          .replace('Hôm nay', 'Today')
+          .replace('hôm nay', 'today')
+          .replace('Mới nổi tuần này', 'Trending this week');
+      } else {
+        return str
+          .replace('just now', 'vừa xong')
+          .replace(/(\d+)m ago/, '$1 phút trước')
+          .replace(/(\d+)h ago/, '$1 giờ trước')
+          .replace(/(\d+)d ago/, '$1 ngày trước')
+          .replace('Today', 'Hôm nay')
+          .replace('today', 'hôm nay')
+          .replace('Trending this week', 'Mới nổi tuần này');
+      }
+    }
+
+    function buildLocalizedBullets(d) {
+      const out = [];
+      const w = d.world_news[0];
+      const h = d.hacker_news[0];
+      const tc = d.tech_news[0];
+      const g = d.github_trending[0];
+      if (state.lang === 'en') {
+        if (w) out.push(`World (${w.source}) — ${w.title}`);
+        if (h) out.push(`Engineering (${h.score} pts, ${h.comments} comments) — ${h.title}`);
+        if (tc) out.push(`Tech Desk (${tc.source}) — ${tc.title}`);
+        if (g) out.push(`Top Open Source — ${g.full_name} (${g.language}, ★ ${g.stars})`);
+      } else {
+        if (w) out.push(`Thế giới (${w.source}) — ${w.title}`);
+        if (h) out.push(`Cộng đồng Kỹ thuật (${h.score} pts, ${h.comments} thảo luận) — ${h.title}`);
+        if (tc) out.push(`Chuyển động Tech (${tc.source}) — ${tc.title}`);
+        if (g) out.push(`Mã nguồn mở dẫn đầu — ${g.full_name} (${g.language}, ★ ${g.stars})`);
+      }
+      return out;
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = state.lang;
+      document.title = t('docTitle');
+      document.getElementById('langEnBtn').setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
+      document.getElementById('langViBtn').setAttribute('aria-pressed', state.lang === 'vi' ? 'true' : 'false');
+
+      document.getElementById('skipLink').textContent = t('skip');
+      document.getElementById('wireBadgeTxt').textContent = t('wireBadge');
+      const isPaused = document.getElementById('wireTrack').classList.contains('paused');
+      document.getElementById('wirePauseBtn').textContent = isPaused ? t('resume') : t('pause');
+
+      document.getElementById('issueLabel').textContent = t('issue');
+      document.getElementById('edPaperBtn').textContent = t('paper');
+      document.getElementById('edTermBtn').textContent = t('terminal');
+      document.getElementById('refreshText').textContent = t('refresh');
+      document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+
+      document.getElementById('tabFrontTxt').textContent = t('tabFront');
+      document.getElementById('tabWorldTxt').textContent = t('tabWorld');
+      document.getElementById('tabTechTxt').textContent = t('tabTech');
+      document.getElementById('tabHnTxt').textContent = t('tabHn');
+      document.getElementById('tabGhTxt').textContent = t('tabGh');
+      document.getElementById('tabSavedTxt').textContent = t('tabSaved');
+
+      document.getElementById('closeDrawerBtn').textContent = t('closeEsc');
+      document.getElementById('drawerOpenTxt').textContent = t('readFull');
+      document.getElementById('drawerCopyBtn').textContent = t('copyLink');
+
+      document.getElementById('tgTitle').textContent = t('tgTitle');
+      document.getElementById('tgDesc').textContent = t('tgDesc');
+      document.getElementById('tgToken').placeholder = t('tgTokenPh');
+      document.getElementById('tgChat').placeholder = t('tgChatPh');
+      document.getElementById('cancelTgBtn').textContent = t('cancel');
+      document.getElementById('submitTgBtn').textContent = t('sendDispatch');
+
+      updateChrono();
+      updateSyncMeta();
+      renderRadar();
+      render();
+    }
+
+    function updateSyncMeta() {
+      if (!state.data) {
+        document.getElementById('syncMeta').textContent = t('syncing');
+        return;
+      }
+      const total = state.data.world_news.length + state.data.tech_news.length + state.data.hacker_news.length + state.data.github_trending.length;
+      document.getElementById('syncMeta').textContent =
+        `${total} ${t('dispatches')} ${state.data.generated_at} ${state.data.cached ? '[CACHE]' : '[LIVE]'}`;
+    }
+
+    function applyEdition(ed) {
+      state.edition = ed;
+      localStorage.setItem('md_edition', ed);
+      document.documentElement.setAttribute('data-edition', ed);
+      document.getElementById('edPaperBtn').setAttribute('aria-pressed', ed === 'paper' ? 'true' : 'false');
+      document.getElementById('edTermBtn').setAttribute('aria-pressed', ed === 'terminal' ? 'true' : 'false');
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      localStorage.setItem('md_lang', lang);
+      applyStaticI18n();
+    }
+
+    function updateChrono() {
+      const now = new Date();
+      const h = now.getHours();
+      const edKey = h < 12 ? 'morningEd' : (h < 18 ? 'afternoonEd' : 'eveningEd');
+      const locale = state.lang === 'vi' ? 'vi-VN' : 'en-US';
+      document.getElementById('liveChrono').textContent =
+        now.toLocaleDateString(locale, { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) +
+        ' // ' + now.toLocaleTimeString(locale, { hour12: false });
+      document.getElementById('greetingLine').textContent = t(edKey);
+    }
+    setInterval(updateChrono, 1000);
+
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    }, { passive: true });
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function esc(s) {
+      const d = document.createElement('div');
+      d.textContent = s || '';
+      return d.innerHTML;
+    }
+
+    function matchesFilter(rawText) {
+      const padded = ' ' + (rawText || '').toLowerCase() + ' ';
+      if (state.search && !padded.includes(state.search.toLowerCase())) return false;
+      if (state.activeTopic) {
+        const needles = TOPIC_SYNONYMS[state.activeTopic] || [state.activeTopic.toLowerCase()];
+        if (!needles.some(n => padded.includes(n))) return false;
+      }
+      return true;
+    }
+
+    function isSaved(url) {
+      return state.saved.some(x => x.url === url);
+    }
+
+    window.toggleSave = function(encoded) {
+      const item = JSON.parse(decodeURIComponent(encoded));
+      const idx = state.saved.findIndex(x => x.url === item.url);
+      if (idx >= 0) {
+        state.saved.splice(idx, 1);
+        toast(t('removedSave'));
+      } else {
+        state.saved.unshift(item);
+        toast(t('addedSave'));
+      }
+      localStorage.setItem('mb_saved', JSON.stringify(state.saved));
+      render();
+    };
+
+    window.markRead = function(url) {
+      if (!state.readUrls.includes(url)) {
+        state.readUrls.push(url);
+        if (state.readUrls.length > 300) state.readUrls.shift();
+        localStorage.setItem('mb_read', JSON.stringify(state.readUrls));
+      }
+    };
+
+    window.openQuickReader = function(encoded) {
+      const obj = JSON.parse(decodeURIComponent(encoded));
+      window.markRead(obj.url);
+      document.getElementById('drawerSource').textContent = `${obj.source} // ${localizeRelative(obj.time) || t('today')}`;
+      document.getElementById('drawerTitle').textContent = obj.title;
+      document.getElementById('drawerSummary').textContent = obj.summary || t('noSummaryFallback');
+      document.getElementById('drawerOrigLink').href = obj.url;
+      document.getElementById('drawerCopyBtn').onclick = () => {
+        navigator.clipboard.writeText(obj.url);
+        toast(t('copied'));
+      };
+      document.getElementById('readerBackdrop').classList.add('open');
+    };
+
+    let isStaticSite = false;
+
+    async function fetchBriefing(force = false) {
+      const btn = document.getElementById('refreshBtn');
+      const icon = document.getElementById('refreshIcon');
+      const txt = document.getElementById('refreshText');
+      btn.disabled = true;
+      icon.classList.add('spinning');
+      txt.textContent = t('loading');
+
+      try {
+        let payload = null;
+
+        if (!isStaticSite) {
+          try {
+            const res = await fetch(`./api/briefing?refresh=${force}&gh_lang=${encodeURIComponent(state.ghLang)}`);
+            const ct = res.headers.get('content-type') || '';
+            if (res.ok && ct.includes('application/json')) {
+              payload = await res.json();
+            } else {
+              isStaticSite = true;
+            }
+          } catch (_) {
+            isStaticSite = true;
+          }
+        }
+
+        if (isStaticSite) {
+          const res = await fetch(`./api/briefing.json?t=${Date.now()}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          payload = await res.json();
+
+          // On manual refresh on static hosting, also pull real-time Hacker News front page directly
+          if (force) {
+            try {
+              const hnRes = await fetch('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=20');
+              if (hnRes.ok) {
+                const alg = await hnRes.json();
+                if (alg.hits && alg.hits.length) {
+                  payload.hacker_news = alg.hits.filter(h => h.title).map(h => {
+                    const hnUrl = `https://news.ycombinator.com/item?id=${h.objectID}`;
+                    const target = h.url || hnUrl;
+                    let dom = '';
+                    try { dom = new URL(target).hostname.replace(/^www\./, ''); } catch (_) {}
+                    const diff = Math.max(0, Math.floor(Date.now() / 1000) - (h.created_at_i || 0));
+                    const ago = diff < 60 ? 'just now' : diff < 3600 ? `${Math.floor(diff / 60)}m ago` : diff < 86400 ? `${Math.floor(diff / 3600)}h ago` : `${Math.floor(diff / 86400)}d ago`;
+                    return {
+                      id: Number(h.objectID),
+                      title: h.title,
+                      url: target,
+                      hn_url: hnUrl,
+                      domain: dom,
+                      score: h.points || 0,
+                      comments: h.num_comments || 0,
+                      by: h.author || 'anon',
+                      time_ago: ago
+                    };
+                  });
+                  payload.cached = false;
+                }
+              }
+            } catch (_) {}
+          }
+        }
+
+        state.data = payload;
+        updateSyncMeta();
+        renderWire();
+        renderRadar();
+        render();
+        if (force) toast(t('refreshedToast'));
+      } catch (e) {
+        document.getElementById('mainDesk').innerHTML =
+          `<div class="empty-panel">CONNECTION ERROR: ${esc(String(e))}</div>`;
+      } finally {
+        btn.disabled = false;
+        icon.classList.remove('spinning');
+        txt.textContent = t('refresh');
+      }
+    }
+
+    window.switchGh = async function(lang) {
+      state.ghLang = lang;
+      render();
+      try {
+        const endpoint = isStaticSite
+          ? `./api/github-${encodeURIComponent(lang)}.json?t=${Date.now()}`
+          : `./api/github?lang=${encodeURIComponent(lang)}`;
+        const res = await fetch(endpoint);
+        if (res.ok) {
+          const repos = await res.json();
+          if (state.data) {
+            state.data.github_trending = repos;
+            render();
+          }
+        }
+      } catch (_) {}
+    };
+
+    window.selectTopic = function(tag) {
+      state.activeTopic = state.activeTopic === tag ? '' : tag;
+      renderRadar();
+      render();
+    };
+
+    window.setWorldSrc = function(src) { state.worldSrc = src; render(); };
+    window.setTechSrc = function(src) { state.techSrc = src; render(); };
+
+    function renderWire() {
+      if (!state.data) return;
+      const items = [
+        ...state.data.world_news.slice(0, 5).map(w => ({ src: w.source, title: w.title, url: w.link })),
+        ...state.data.hacker_news.slice(0, 4).map(h => ({ src: `HN ▲${h.score}`, title: h.title, url: h.url })),
+        ...state.data.tech_news.slice(0, 4).map(t => ({ src: t.source, title: t.title, url: t.link }))
+      ];
+      const html = items.map(i => `
+        <a class="wire-item" href="${esc(i.url)}" target="_blank" rel="noopener">
+          <span class="wire-src">[${esc(i.src)}]</span>
+          <span>${esc(i.title)}</span>
+        </a>`).join('');
+      document.getElementById('wireTrack').innerHTML = html + html;
+    }
+
+    function renderRadar() {
+      const wrap = document.getElementById('topicRadar');
+      if (!state.data || !state.data.hot_topics || !state.data.hot_topics.length) {
+        wrap.innerHTML = `<span class="radar-label">${t('radar')}</span><span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted)">${t('allTopics')}</span>`;
+        return;
+      }
+      const chips = state.data.hot_topics.map(tp => {
+        const act = state.activeTopic === tp.tag ? 'active' : '';
+        return `<button type="button" class="topic-chip ${act}" onclick="selectTopic('${esc(tp.tag)}')">
+          <span>#${esc(tp.tag)}</span>
+          <span class="topic-count">(${tp.count})</span>
+        </button>`;
+      }).join('');
+      const resetBtn = state.activeTopic
+        ? `<button type="button" class="topic-chip" onclick="selectTopic('')">${t('clearFilter')}</button>`
+        : '';
+      wrap.innerHTML = `<span class="radar-label">${t('radar')}</span>${chips}${resetBtn}`;
+    }
+
+    function renderSaveBtn(url, payloadObj) {
+      const s = isSaved(url);
+      const enc = encodeURIComponent(JSON.stringify(payloadObj));
+      return `<button type="button" class="mini-btn ${s ? 'saved' : ''}" onclick="toggleSave('${enc}')">${s ? t('saved') : t('save')}</button>`;
+    }
+
+    function renderQuickBtn(payloadObj) {
+      const enc = encodeURIComponent(JSON.stringify(payloadObj));
+      return `<button type="button" class="mini-btn" onclick="openQuickReader('${enc}')">${t('quickRead')}</button>`;
+    }
+
+    function renderHnColumn(limit = 9) {
+      const list = state.data.hacker_news
+        .filter(h => matchesFilter(h.title + ' ' + h.domain))
+        .slice(0, limit);
+      const maxScore = Math.max(1, ...list.map(x => x.score));
+
+      const rows = list.length ? list.map((h, i) => {
+        const pct = Math.max(8, Math.round((h.score / maxScore) * 100));
+        const num = String(i + 1).padStart(2, '0');
+        return `
+          <article class="hn-rank-item">
+            <div class="rank-num">${num}</div>
+            <div>
+              <a class="hn-item-title" href="${esc(h.url)}" target="_blank" rel="noopener" onclick="markRead('${esc(h.url)}')">${esc(h.title)}</a>
+              <div class="score-meter" aria-hidden="true"><div class="score-fill" style="width:${pct}%"></div></div>
+              <div class="mono-meta">
+                <strong style="color:var(--ink-primary)">▲ ${h.score}</strong>
+                <a class="comment-pill" href="${esc(h.hn_url)}" target="_blank" rel="noopener">${h.comments} ${t('comments')}</a>
+                ${h.domain ? `<span>${esc(h.domain)}</span>` : ''}
+              </div>
+            </div>
+          </article>`;
+      }).join('') : `<div class="empty-panel">${t('noHn')}</div>`;
+
+      return `
+        <div class="col-left">
+          <div class="col-header">
+            <span class="col-kicker">${t('hnHeader')}</span>
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted)">${t('hnSub')}</span>
+          </div>
+          <div>${rows}</div>
+        </div>`;
+    }
+
+    function renderCenterCover() {
+      const worldFiltered = state.data.world_news.filter(w => matchesFilter(w.title + ' ' + w.summary + ' ' + w.source));
+      const techFiltered = state.data.tech_news.filter(tc => matchesFilter(tc.title + ' ' + tc.summary + ' ' + tc.source));
+
+      const lead = worldFiltered[0] || techFiltered[0];
+      if (!lead) {
+        return `<div class="col-center"><div class="empty-panel">${t('noArticles')}</div></div>`;
+      }
+
+      const subStories = [
+        ...worldFiltered.slice(1, 3),
+        ...techFiltered.slice(0, 2)
+      ].slice(0, 4);
+
+      const bulletsHtml = buildLocalizedBullets(state.data).map(b => `<li>${esc(b)}</li>`).join('');
+      const leadTime = localizeRelative(lead.published_at);
+      const leadPayload = { title: lead.title, summary: lead.summary, url: lead.link, source: lead.source, time: leadTime };
+
+      return `
+        <div class="col-center">
+          <article>
+            <div class="cover-kicker">${t('leadKicker')} // ${esc(lead.source)}</div>
+            <h2 class="cover-headline">
+              <a href="${esc(lead.link)}" target="_blank" rel="noopener" onclick="markRead('${esc(lead.link)}')">${esc(lead.title)}</a>
+            </h2>
+            ${lead.summary ? `<p class="cover-lead">${esc(lead.summary)}</p>` : ''}
+            <div class="cover-byline">
+              <span>${t('published')} ${esc(leadTime)}</span>
+              <div class="mini-btns">
+                ${renderQuickBtn(leadPayload)}
+                ${renderSaveBtn(lead.link, { title: lead.title, url: lead.link, source: lead.source, meta: leadTime })}
+              </div>
+            </div>
+          </article>
+
+          ${!state.search && !state.activeTopic && bulletsHtml ? `
+            <section class="exec-box" aria-label="Executive Brief">
+              <div class="exec-title">
+                <span>${t('execTitle')}</span>
+                <span>${t('execRight')}</span>
+              </div>
+              <ul class="exec-list">${bulletsHtml}</ul>
+            </section>` : ''}
+
+          <div class="sub-feature-grid">
+            ${subStories.map(s => {
+              const sTime = localizeRelative(s.published_at);
+              const p = { title: s.title, summary: s.summary, url: s.link, source: s.source, time: sTime };
+              return `
+                <article class="sub-story">
+                  <div class="stream-kicker">
+                    <span class="${s.category === 'World' ? 'src-badge-world' : 'src-badge-tech'}">${esc(s.source)}</span>
+                    <span>${esc(sTime)}</span>
+                  </div>
+                  <h3><a href="${esc(s.link)}" target="_blank" rel="noopener" onclick="markRead('${esc(s.link)}')">${esc(s.title)}</a></h3>
+                  ${s.summary ? `<p>${esc(s.summary)}</p>` : ''}
+                  <div class="mini-btns" style="margin-top:auto;padding-top:4px">
+                    ${renderQuickBtn(p)}
+                    ${renderSaveBtn(s.link, { title: s.title, url: s.link, source: s.source, meta: sTime })}
+                  </div>
+                </article>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderGhColumn(limit = 8) {
+      const langs = [['all', 'ALL'], ['rust', 'RUST'], ['python', 'PY'], ['typescript', 'TS'], ['go', 'GO']];
+      const langBtns = langs.map(([v, l]) =>
+        `<button type="button" class="lang-btn" aria-pressed="${state.ghLang === v ? 'true' : 'false'}" onclick="switchGh('${v}')">${l}</button>`
+      ).join('');
+
+      const list = state.data.github_trending
+        .filter(g => matchesFilter(g.full_name + ' ' + g.description + ' ' + g.language))
+        .slice(0, limit);
+
+      const rows = list.length ? list.map(g => {
+        const vel = localizeRelative(g.stars_today);
+        return `
+          <article class="repo-row">
+            <div class="repo-top">
+              <a class="repo-name" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.full_name)}</a>
+              ${renderSaveBtn(g.url, { title: g.full_name + (g.description ? ' — ' + g.description : ''), url: g.url, source: 'GitHub (' + g.language + ')', meta: '★ ' + g.stars })}
+            </div>
+            ${g.description ? `<p class="repo-desc">${esc(g.description)}</p>` : ''}
+            <div class="mono-meta">
+              <strong style="color:var(--ink-primary)">[${esc(g.language)}]</strong>
+              <span>★ ${esc(g.stars)}</span>
+              ${vel ? `<span class="velocity-tag">${esc(vel)}</span>` : ''}
+            </div>
+          </article>`;
+      }).join('') : `<div class="empty-panel">${t('noGh')}</div>`;
+
+      return `
+        <div class="col-right">
+          <div class="col-header">
+            <span class="col-kicker">${t('ghHeader')}</span>
+            <div class="lang-bar">${langBtns}</div>
+          </div>
+          <div>${rows}</div>
+        </div>`;
+    }
+
+    function renderNewsroomSection(title, items, activeSrc, setterName, badgeCls, skipCount = 0) {
+      const allSources = ['ALL', ...new Set(items.map(i => i.source))];
+      const chips = allSources.map(s =>
+        `<button type="button" class="src-chip ${activeSrc === s ? 'active' : ''}" onclick="${setterName}('${esc(s)}')">${s === 'ALL' ? t('allSources') : esc(s)}</button>`
+      ).join('');
+
+      const sliced = activeSrc === 'ALL' ? items.slice(skipCount) : items.filter(i => i.source === activeSrc);
+      const filtered = sliced.filter(i => matchesFilter(i.title + ' ' + i.summary + ' ' + i.source));
+
+      const cards = filtered.length ? filtered.map(i => {
+        const readCls = state.readUrls.includes(i.link) ? 'is-read' : '';
+        const iTime = localizeRelative(i.published_at);
+        const p = { title: i.title, summary: i.summary, url: i.link, source: i.source, time: iTime };
+        return `
+          <article class="stream-card ${readCls}">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="stream-kicker">
+                <span class="${badgeCls}">■ ${esc(i.source)}</span>
+                <span>${esc(iTime)}</span>
+              </div>
+              <a class="stream-headline" href="${esc(i.link)}" target="_blank" rel="noopener" onclick="markRead('${esc(i.link)}')">${esc(i.title)}</a>
+              ${i.summary ? `<p class="stream-excerpt">${esc(i.summary)}</p>` : ''}
+            </div>
+            <div class="card-actions">
+              <div class="mini-btns">
+                ${renderQuickBtn(p)}
+                ${renderSaveBtn(i.link, { title: i.title, url: i.link, source: i.source, meta: iTime })}
+              </div>
+              <a href="${esc(i.link)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px">
+                ${t('openOrig')} <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-tr"/></svg>
+              </a>
+            </div>
+          </article>`;
+      }).join('') : `<div class="empty-panel" style="grid-column:1/-1">${t('noArticles')}</div>`;
+
+      return `
+        <section class="newsroom-section">
+          <div class="newsroom-header">
+            <h2 class="newsroom-title">${esc(title)}</h2>
+            <div class="source-chips">${chips}</div>
+          </div>
+          <div class="editorial-stream">${cards}</div>
+        </section>`;
+    }
+
+    function renderSavedDesk() {
+      const list = state.saved.filter(s => matchesFilter(s.title + ' ' + s.source));
+      const cards = list.length ? list.map(s => `
+        <article class="stream-card">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="stream-kicker">
+              <span class="src-badge-world">★ ${esc(s.source)}</span>
+              <span>${esc(localizeRelative(s.meta || ''))}</span>
+            </div>
+            <a class="stream-headline" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>
+          </div>
+          <div class="card-actions">
+            ${renderSaveBtn(s.url, s)}
+            <a href="${esc(s.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px">
+              ${t('openOrig')} <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-tr"/></svg>
+            </a>
+          </div>
+        </article>`).join('') : `<div class="empty-panel" style="grid-column:1/-1">${t('emptySaved')}</div>`;
+
+      return `
+        <section class="newsroom-section" style="margin-top:0;border-top:none">
+          <div class="newsroom-header">
+            <h2 class="newsroom-title">${t('savedArchiveTitle')} (${list.length})</h2>
+          </div>
+          <div class="editorial-stream">${cards}</div>
+        </section>`;
+    }
+
+    function render() {
+      document.getElementById('cSaved').textContent = state.saved.length;
+      if (!state.data) return;
+
+      const d = state.data;
+      document.getElementById('cWorld').textContent = d.world_news.length;
+      document.getElementById('cTech').textContent = d.tech_news.length;
+      document.getElementById('cHn').textContent = d.hacker_news.length;
+      document.getElementById('cGh').textContent = d.github_trending.length;
+
+      const main = document.getElementById('mainDesk');
+
+      if (state.desk === 'frontpage') {
+        main.innerHTML = `
+          <div class="frontpage-grid">
+            ${renderHnColumn(9)}
+            ${renderCenterCover()}
+            ${renderGhColumn(8)}
+          </div>
+          ${renderNewsroomSection(t('worldWireTitle'), d.world_news, state.worldSrc, 'setWorldSrc', 'src-badge-world', 3)}
+          ${renderNewsroomSection(t('techDeskTitle'), d.tech_news, state.techSrc, 'setTechSrc', 'src-badge-tech', 2)}
+        `;
+      } else if (state.desk === 'world') {
+        main.innerHTML = renderNewsroomSection(t('worldAllTitle'), d.world_news, state.worldSrc, 'setWorldSrc', 'src-badge-world', 0);
+      } else if (state.desk === 'tech') {
+        main.innerHTML = renderNewsroomSection(t('techAllTitle'), d.tech_news, state.techSrc, 'setTechSrc', 'src-badge-tech', 0);
+      } else if (state.desk === 'hn') {
+        main.innerHTML = `<div class="newsroom-section" style="margin-top:0;border-top:none">${renderHnColumn(20)}</div>`;
+      } else if (state.desk === 'gh') {
+        main.innerHTML = `<div class="newsroom-section" style="margin-top:0;border-top:none">${renderGhColumn(20)}</div>`;
+      } else if (state.desk === 'saved') {
+        main.innerHTML = renderSavedDesk();
+      }
+    }
+
+    // Event bindings
+    document.getElementById('langEnBtn').addEventListener('click', () => applyLanguage('en'));
+    document.getElementById('langViBtn').addEventListener('click', () => applyLanguage('vi'));
+    document.getElementById('edPaperBtn').addEventListener('click', () => applyEdition('paper'));
+    document.getElementById('edTermBtn').addEventListener('click', () => applyEdition('terminal'));
+    document.getElementById('refreshBtn').addEventListener('click', () => fetchBriefing(true));
+
+    document.getElementById('wirePauseBtn').addEventListener('click', (e) => {
+      const track = document.getElementById('wireTrack');
+      const paused = track.classList.toggle('paused');
+      e.currentTarget.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      e.currentTarget.textContent = paused ? t('resume') : t('pause');
+    });
+
+    document.getElementById('deskTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.desk-tab');
+      if (!tab) return;
+      document.querySelectorAll('.desk-tab').forEach(tb => tb.setAttribute('aria-selected', 'false'));
+      tab.setAttribute('aria-selected', 'true');
+      state.desk = tab.dataset.desk;
+      render();
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const searchKbd = document.getElementById('searchKbd');
+
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value.trim();
+      const has = state.search.length > 0;
+      searchClear.style.display = has ? 'block' : 'none';
+      searchKbd.style.display = has ? 'none' : 'block';
+      render();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      state.search = '';
+      searchClear.style.display = 'none';
+      searchKbd.style.display = 'block';
+      render();
+      searchInput.focus();
+    });
+
+    const readerBackdrop = document.getElementById('readerBackdrop');
+    const tgBackdrop = document.getElementById('tgBackdrop');
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => readerBackdrop.classList.remove('open'));
+    readerBackdrop.addEventListener('click', (e) => { if (e.target === readerBackdrop) readerBackdrop.classList.remove('open'); });
+
+    document.getElementById('openTgBtn').addEventListener('click', () => {
+      document.getElementById('tgMsg').textContent = '';
+      tgBackdrop.classList.add('open');
+      document.getElementById('tgToken').focus();
+    });
+    document.getElementById('closeTgBtn').addEventListener('click', () => tgBackdrop.classList.remove('open'));
+    document.getElementById('cancelTgBtn').addEventListener('click', () => tgBackdrop.classList.remove('open'));
+    tgBackdrop.addEventListener('click', (e) => { if (e.target === tgBackdrop) tgBackdrop.classList.remove('open'); });
+
+    document.getElementById('tgForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitTgBtn');
+      const msg = document.getElementById('tgMsg');
+      const tokenVal = document.getElementById('tgToken').value.trim();
+      const chatVal = document.getElementById('tgChat').value.trim();
+      btn.disabled = true;
+      btn.textContent = t('sending');
+      try {
+        if (isStaticSite) {
+          if (!tokenVal || !chatVal) {
+            msg.textContent = '⚠ Please enter both Bot Token and Chat ID.';
+            return;
+          }
+          const b = state.data;
+          const escHtml = (x) => (x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          let text = `<b>THE MORNING DISPATCH</b>\n<i>Updated: ${escHtml(b.generated_at)}</i>\n\n`;
+          text += `<b>WORLD WIRE</b>\n` + b.world_news.slice(0, 4).map((w, i) => `${i+1}. <a href="${escHtml(w.link)}">${escHtml(w.title)}</a> <i>(${escHtml(w.source)})</i>`).join('\n');
+          text += `\n\n<b>HACKER NEWS TOP</b>\n` + b.hacker_news.slice(0, 4).map((h, i) => `${i+1}. <a href="${escHtml(h.url)}">${escHtml(h.title)}</a> (▲${h.score})`).join('\n');
+          text += `\n\n<b>GLOBAL TECH</b>\n` + b.tech_news.slice(0, 4).map((tc, i) => `${i+1}. <a href="${escHtml(tc.link)}">${escHtml(tc.title)}</a> <i>(${escHtml(tc.source)})</i>`).join('\n');
+          text += `\n\n<b>GITHUB TRENDING</b>\n` + b.github_trending.slice(0, 4).map((g, i) => `${i+1}. <a href="${escHtml(g.url)}">${escHtml(g.full_name)}</a> [${escHtml(g.language)}] ★${escHtml(g.stars)}`).join('\n');
+
+          const tgRes = await fetch(`https://api.telegram.org/bot${tokenVal}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatVal, text, parse_mode: 'HTML', disable_web_page_preview: true })
+          });
+          if (tgRes.ok) {
+            toast('✓ Dispatched to Telegram!');
+            tgBackdrop.classList.remove('open');
+          } else {
+            const errTxt = await tgRes.text();
+            msg.textContent = '⚠ Telegram API error: ' + errTxt;
+          }
+        } else {
+          const res = await fetch('./api/telegram/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bot_token: tokenVal, chat_id: chatVal })
+          });
+          const out = await res.json();
+          if (out.ok) {
+            toast('✓ ' + out.message);
+            tgBackdrop.classList.remove('open');
+          } else {
+            msg.textContent = '⚠ ' + out.message;
+          }
+        }
+      } catch (err) {
+        msg.textContent = '⚠ ' + err;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t('sendDispatch');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        readerBackdrop.classList.remove('open');
+        tgBackdrop.classList.remove('open');
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === '/') {
+        e.preventDefault();
+        searchInput.focus();
+      } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        fetchBriefing(true);
+      }
+    });
+
+    applyEdition(state.edition);
+    applyStaticI18n();
+    fetchBriefing(false);
+  </script>
+</body>
+</html>
