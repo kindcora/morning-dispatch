@@ -831,6 +831,336 @@
       font-weight: 600;
     }
 
+    /* ============================================================
+       VISUAL MARKETS & EQUITIES (PULSE STRIP + FULL MARKET BOARD)
+       ============================================================ */
+    .up-color { color: var(--pine); }
+    .down-color { color: var(--signal); }
+
+    .chg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .chg-up {
+      background: var(--pine-soft);
+      color: var(--pine);
+      border-color: rgba(20, 92, 67, 0.25);
+    }
+    [data-edition="terminal"] .chg-up {
+      border-color: rgba(44, 232, 154, 0.3);
+    }
+    .chg-down {
+      background: var(--signal-soft);
+      color: var(--signal);
+      border-color: rgba(217, 56, 30, 0.25);
+    }
+    [data-edition="terminal"] .chg-down {
+      border-color: rgba(255, 90, 31, 0.3);
+    }
+
+    /* Front Page Market Ribbon */
+    .market-ribbon {
+      border-left: 1px solid var(--rule-strong);
+      border-right: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--bg-sheet);
+    }
+
+    .market-ribbon-head {
+      padding: 9px 18px;
+      border-bottom: 1px solid var(--rule-subtle);
+      background: var(--bg-tint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .market-ribbon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    @media (max-width: 1180px) {
+      .market-ribbon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .market-ribbon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .ribbon-tile {
+      padding: 12px 14px;
+      border-right: 1px solid var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background-color 0.15s var(--ease);
+    }
+    .ribbon-tile:hover { background: var(--bg-tint); }
+
+    .ribbon-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ribbon-sym {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .ribbon-role {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ribbon-mid {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .ribbon-price {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .spark-svg {
+      width: 100%;
+      height: 32px;
+      display: block;
+      overflow: visible;
+    }
+
+    /* FULL MARKETS DESK */
+    .mood-banner {
+      border: 1px solid var(--rule-strong);
+      border-top: none;
+      background: var(--bg-sheet);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .mood-banner { grid-template-columns: 1fr; }
+    }
+
+    .mood-verdict {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1.08;
+      margin: 6px 0 8px;
+    }
+
+    .mood-explain {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .breadth-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--rule-subtle);
+      padding: 16px 18px;
+    }
+
+    .breadth-bar {
+      height: 14px;
+      display: flex;
+      overflow: hidden;
+      border: 1px solid var(--rule-strong);
+      margin: 10px 0;
+      background: var(--bg-sheet);
+    }
+    .breadth-up { background: var(--pine); height: 100%; }
+    .breadth-flat { background: var(--ink-muted); height: 100%; opacity: 0.45; }
+    .breadth-down { background: var(--signal); height: 100%; }
+
+    .breadth-legend {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+    }
+
+    /* Top Movers Diverging Bars */
+    .movers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-left: 1px solid var(--rule-strong);
+      border-right: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--bg-sheet);
+    }
+    @media (max-width: 820px) {
+      .movers-grid { grid-template-columns: 1fr; }
+    }
+
+    .mover-col {
+      padding: 18px 22px;
+    }
+    .mover-col + .mover-col {
+      border-left: 1px solid var(--rule-subtle);
+    }
+    @media (max-width: 820px) {
+      .mover-col + .mover-col {
+        border-left: none;
+        border-top: 1px solid var(--rule-subtle);
+      }
+    }
+
+    .mover-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) 74px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .mover-row:hover { opacity: 0.82; }
+
+    .mover-track {
+      height: 10px;
+      background: var(--bg-tint);
+      overflow: hidden;
+      position: relative;
+    }
+    .mover-fill-up {
+      height: 100%;
+      background: var(--pine);
+    }
+    .mover-fill-down {
+      height: 100%;
+      background: var(--signal);
+    }
+
+    /* Visual Stock Cards Grid */
+    .equity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 1100px) {
+      .equity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .equity-grid { grid-template-columns: 1fr; }
+    }
+
+    .equity-card {
+      padding: 18px 20px;
+      border-right: 1px solid var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      cursor: pointer;
+      transition: background-color 0.15s var(--ease);
+    }
+    .equity-card:hover { background: var(--bg-tint); }
+
+    .eq-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .eq-sym {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .eq-name {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .eq-role {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .eq-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .eq-price {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .eq-chart-wrap {
+      height: 58px;
+      width: 100%;
+      padding: 4px 0;
+    }
+
+    .range-gauge {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--rule-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .range-bar {
+      position: relative;
+      height: 5px;
+      background: var(--bg-tint);
+      border: 1px solid var(--rule-subtle);
+    }
+
+    .range-dot {
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      border: 2px solid var(--bg-sheet);
+      transform: translate(-50%, -50%);
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     /* BELOW THE FOLD: FULL NEWSROOM DESKS */
     .newsroom-section {
       margin-top: 32px;
@@ -1190,20 +1520,23 @@
       <button type="button" class="desk-tab" role="tab" aria-selected="true" data-desk="frontpage">
         <span id="tabFrontTxt">01. Front Page</span>
       </button>
+      <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="markets">
+        <span id="tabMarketsTxt">02. Markets</span> (<span id="cMarkets">0</span>)
+      </button>
       <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="world">
-        <span id="tabWorldTxt">02. World</span> (<span id="cWorld">0</span>)
+        <span id="tabWorldTxt">03. World</span> (<span id="cWorld">0</span>)
       </button>
       <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="tech">
-        <span id="tabTechTxt">03. Tech Desk</span> (<span id="cTech">0</span>)
+        <span id="tabTechTxt">04. Tech Desk</span> (<span id="cTech">0</span>)
       </button>
       <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="hn">
-        <span id="tabHnTxt">04. Hacker News</span> (<span id="cHn">0</span>)
+        <span id="tabHnTxt">05. Hacker News</span> (<span id="cHn">0</span>)
       </button>
       <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="gh">
-        <span id="tabGhTxt">05. GitHub</span> (<span id="cGh">0</span>)
+        <span id="tabGhTxt">06. GitHub</span> (<span id="cGh">0</span>)
       </button>
       <button type="button" class="desk-tab" role="tab" aria-selected="false" data-desk="saved">
-        <span id="tabSavedTxt">06. Saved</span> (<span id="cSaved">0</span>)
+        <span id="tabSavedTxt">07. Saved</span> (<span id="cSaved">0</span>)
       </button>
     </nav>
 
@@ -1288,13 +1621,38 @@
         radar: '● HOT RADAR:',
         allTopics: 'All topics',
         clearFilter: '✕ Clear',
-        searchPlaceholder: 'Filter headlines, repos, sources...',
+        searchPlaceholder: 'Filter headlines, stocks, repos...',
         tabFront: '01. Front Page',
-        tabWorld: '02. World',
-        tabTech: '03. Tech Desk',
-        tabHn: '04. Hacker News',
-        tabGh: '05. GitHub',
-        tabSaved: '06. Saved',
+        tabMarkets: '02. Markets',
+        tabWorld: '03. World',
+        tabTech: '04. Tech Desk',
+        tabHn: '05. Hacker News',
+        tabGh: '06. GitHub',
+        tabSaved: '07. Saved',
+        mktPulseTitle: '● GLOBAL & VIETNAM MARKET PULSE (30-DAY SPARKLINES)',
+        openFullMkt: 'FULL MARKET BOARD →',
+        moodKicker: '● MARKET BREADTH & SENTIMENT THERMOMETER',
+        moodBull: 'Greener & Optimistic Market',
+        moodMixed: 'Mixed & Selective Trading',
+        moodBear: 'Cautious — Pullback Pressure',
+        moodSummaryTpl: '{up} of {total} tracked indices & flagship stocks are advancing today ({down} declining).',
+        advancingLbl: 'Advancing',
+        flatLbl: 'Flat',
+        decliningLbl: 'Declining',
+        topGainers: '▲ TOP GAINERS TODAY',
+        topLosers: '▼ BIGGEST PULLBACKS TODAY',
+        mktBoardTitle: 'Visual Equities & Macro Board',
+        mktFilterAll: 'All Assets',
+        mktFilterIdx: 'Indices & Macro',
+        mktFilterVn: 'Vietnam HOSE',
+        mktFilterUs: 'US Big Tech',
+        low30d: '30D Low',
+        high30d: '30D High',
+        nearHigh: 'Near 30D High',
+        nearLow: 'Near 30D Low',
+        midRange: 'Mid 30D Range',
+        trend30d: '30D:',
+        openChart: 'LIVE EXCHANGE CHART',
         hnHeader: 'HACKER NEWS RANKING',
         hnSub: 'TOP VOTED',
         comments: 'comments',
@@ -1353,13 +1711,38 @@
         radar: '● RADAR NÓNG:',
         allTopics: 'Tất cả chủ đề',
         clearFilter: '✕ Bỏ lọc',
-        searchPlaceholder: 'Lọc tiêu đề, tên repo, hãng tin...',
+        searchPlaceholder: 'Lọc tiêu đề, mã cổ phiếu, tên repo...',
         tabFront: '01. Trang Nhất',
-        tabWorld: '02. Thế Giới',
-        tabTech: '03. Tech Quốc Tế',
-        tabHn: '04. Hacker News',
-        tabGh: '05. GitHub',
-        tabSaved: '06. Lưu Trữ',
+        tabMarkets: '02. Chứng Khoán',
+        tabWorld: '03. Thế Giới',
+        tabTech: '04. Tech Quốc Tế',
+        tabHn: '05. Hacker News',
+        tabGh: '06. GitHub',
+        tabSaved: '07. Lưu Trữ',
+        mktPulseTitle: '● NHỊP ĐẬP CHỨNG KHOÁN VN & THẾ GIỚI (XU HƯỚNG 30 NGÀY)',
+        openFullMkt: 'XEM BẢNG ĐIỆN ĐẦY ĐỦ →',
+        moodKicker: '● NHIỆT KẾ TÂM LÝ & ĐỘ RỘNG THỊ TRƯỜNG',
+        moodBull: 'Tâm lý Tích cực — Sắc Xanh Áp Đảo',
+        moodMixed: 'Thị trường Phân hóa — Giằng co chọn lọc',
+        moodBear: 'Thận trọng — Áp lực Điều chỉnh',
+        moodSummaryTpl: 'Có {up}/{total} chỉ số & cổ phiếu trụ cột đang tăng điểm hôm nay ({down} mã giảm).',
+        advancingLbl: 'Mã Tăng',
+        flatLbl: 'Đứng giá',
+        decliningLbl: 'Mã Giảm',
+        topGainers: '▲ NHÓM TĂNG MẠNH NHẤT HÔM NAY',
+        topLosers: '▼ NHÓM GIẢM / ĐIỀU CHỈNH HÔM NAY',
+        mktBoardTitle: 'Bảng Điện Trực Quan (Chỉ Số, VN30 & Big Tech)',
+        mktFilterAll: 'Tất cả mã',
+        mktFilterIdx: 'Chỉ số & Vĩ mô',
+        mktFilterVn: 'Cổ phiếu VN (HOSE)',
+        mktFilterUs: 'Big Tech Mỹ',
+        low30d: 'Đáy 30N',
+        high30d: 'Đỉnh 30N',
+        nearHigh: 'Sát đỉnh 30 ngày',
+        nearLow: 'Sát đáy 30 ngày',
+        midRange: 'Giữa vùng 30 ngày',
+        trend30d: '30N:',
+        openChart: 'XEM ĐỒ THỊ SÀN GỐC',
         hnHeader: 'XẾP HẠNG HACKER NEWS',
         hnSub: 'ĐIỂM CAO',
         comments: 'thảo luận',
@@ -1419,6 +1802,7 @@
       lang: localStorage.getItem('md_lang') || 'en', // English Primary
       edition: localStorage.getItem('md_edition') || 'paper',
       desk: 'frontpage',
+      mktGroup: 'all',
       search: '',
       activeTopic: '',
       worldSrc: 'ALL',
@@ -1493,6 +1877,7 @@
       document.getElementById('searchInput').placeholder = t('searchPlaceholder');
 
       document.getElementById('tabFrontTxt').textContent = t('tabFront');
+      document.getElementById('tabMarketsTxt').textContent = t('tabMarkets');
       document.getElementById('tabWorldTxt').textContent = t('tabWorld');
       document.getElementById('tabTechTxt').textContent = t('tabTech');
       document.getElementById('tabHnTxt').textContent = t('tabHn');
@@ -1616,6 +2001,7 @@
       document.getElementById('drawerTitle').textContent = obj.title;
       document.getElementById('drawerSummary').textContent = obj.summary || t('noSummaryFallback');
       document.getElementById('drawerOrigLink').href = obj.url;
+      document.getElementById('drawerOpenTxt').textContent = t('readFull');
       document.getElementById('drawerCopyBtn').onclick = () => {
         navigator.clipboard.writeText(obj.url);
         toast(t('copied'));
@@ -1730,13 +2116,335 @@
 
     window.setWorldSrc = function(src) { state.worldSrc = src; render(); };
     window.setTechSrc = function(src) { state.techSrc = src; render(); };
+    window.setMktGroup = function(grp) { state.mktGroup = grp; render(); };
+
+    window.jumpToMarkets = function() {
+      state.desk = 'markets';
+      document.querySelectorAll('.desk-tab').forEach(tb => {
+        tb.setAttribute('aria-selected', tb.dataset.desk === 'markets' ? 'true' : 'false');
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function allMarketQuotes() {
+      if (!state.data || !state.data.markets) return [];
+      const m = state.data.markets;
+      return [...(m.indices || []), ...(m.vn_stocks || []), ...(m.us_tech || [])];
+    }
+
+    function fmtPrice(price, currency, compact = false) {
+      if (price === undefined || price === null || isNaN(price)) return '—';
+      if (currency === 'VND') {
+        return Math.round(price).toLocaleString('en-US') + ' ₫';
+      }
+      if (currency === 'USD') {
+        const digits = price >= 5000 ? 0 : 2;
+        return '$' + Number(price).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+      }
+      const formatted = Number(price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return compact ? formatted : `${formatted} pts`;
+    }
+
+    function fmtPct(pct) {
+      const sign = pct > 0 ? '+' : '';
+      const arrow = pct >= 0 ? '▲' : '▼';
+      return `${arrow} ${sign}${Number(pct).toFixed(2)}%`;
+    }
+
+    function buildSparkSvg(points, isUp, width = 200, height = 44, uid = 'sp') {
+      if (!points || points.length < 2) return '';
+      const min = Math.min(...points);
+      const max = Math.max(...points);
+      const span = max - min || 1;
+      const padX = 3;
+      const padY = 5;
+      const innerW = width - padX * 2;
+      const innerH = height - padY * 2;
+
+      const coords = points.map((v, idx) => {
+        const x = padX + (idx / (points.length - 1)) * innerW;
+        const y = padY + (1 - (v - min) / span) * innerH;
+        return [x, y];
+      });
+
+      const linePath = coords.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+      const [lastX, lastY] = coords[coords.length - 1];
+      const [firstX] = coords[0];
+      const areaPath = `${linePath} L${lastX.toFixed(1)},${height} L${firstX.toFixed(1)},${height} Z`;
+
+      const prevY = coords.length >= 2 ? coords[coords.length - 2][1] : coords[0][1];
+      const strokeVar = isUp ? 'var(--pine)' : 'var(--signal)';
+      const gradId = `grad_${uid}`;
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="spark-svg" style="height:${height}px" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeVar}" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="${strokeVar}" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${prevY.toFixed(1)}" x2="${width - padX}" y2="${prevY.toFixed(1)}" stroke="var(--rule-subtle)" stroke-dasharray="3,3" stroke-width="1" />
+          <path d="${areaPath}" fill="url(#${gradId})" />
+          <path d="${linePath}" fill="none" stroke="${strokeVar}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.2" fill="${strokeVar}" />
+        </svg>`;
+    }
+
+    window.openStockInspector = function(sym) {
+      const q = allMarketQuotes().find(x => x.display_symbol === sym);
+      if (!q) return;
+
+      const isUp = q.change_pct >= 0;
+      const role = state.lang === 'vi' ? q.role_vi : q.role_en;
+      const startDate = (q.dates && q.dates[0]) || '30D ago';
+      const endDate = (q.dates && q.dates[q.dates.length - 1]) || t('today');
+
+      document.getElementById('drawerSource').textContent = `${q.display_symbol} // ${q.name}`;
+      document.getElementById('drawerTitle').textContent = `${fmtPrice(q.price, q.currency)} (${fmtPct(q.change_pct)})`;
+
+      const chartHtml = buildSparkSvg(q.sparkline, isUp, 440, 150, 'drawer');
+      const mSign = q.month_change_pct > 0 ? '+' : '';
+      const cSign = q.change > 0 ? '+' : '';
+
+      document.getElementById('drawerSummary').innerHTML = `
+        <p style="font-weight:600;color:var(--ink-primary);margin-bottom:14px">${esc(role)}</p>
+        <div style="background:var(--bg-tint);border:1px solid var(--rule-subtle);padding:14px;margin-bottom:16px">
+          ${chartHtml}
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);margin-top:6px">
+            <span>${esc(startDate)}</span>
+            <span>30-DAY PRICE TRAJECTORY</span>
+            <span>${esc(endDate)}</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-family:var(--font-mono);font-size:0.8rem">
+          <div style="padding:10px;border:1px solid var(--rule-subtle)">
+            <div style="color:var(--ink-muted);font-size:0.68rem">${state.lang === 'vi' ? 'BIẾN ĐỘNG HÔM NAY' : 'TODAY CHANGE'}</div>
+            <strong class="${isUp ? 'up-color' : 'down-color'}">${cSign}${q.change} (${fmtPct(q.change_pct)})</strong>
+          </div>
+          <div style="padding:10px;border:1px solid var(--rule-subtle)">
+            <div style="color:var(--ink-muted);font-size:0.68rem">${state.lang === 'vi' ? 'XU HƯỚNG 30 NGÀY' : '30-DAY RETURN'}</div>
+            <strong class="${q.month_change_pct >= 0 ? 'up-color' : 'down-color'}">${mSign}${q.month_change_pct.toFixed(2)}%</strong>
+          </div>
+          <div style="padding:10px;border:1px solid var(--rule-subtle)">
+            <div style="color:var(--ink-muted);font-size:0.68rem">${t('low30d')}</div>
+            <strong style="color:var(--ink-primary)">${fmtPrice(q.low_30d, q.currency)}</strong>
+          </div>
+          <div style="padding:10px;border:1px solid var(--rule-subtle)">
+            <div style="color:var(--ink-muted);font-size:0.68rem">${t('high30d')}</div>
+            <strong style="color:var(--ink-primary)">${fmtPrice(q.high_30d, q.currency)}</strong>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('drawerOrigLink').href = q.detail_url;
+      document.getElementById('drawerOpenTxt').textContent = t('openChart');
+      document.getElementById('drawerCopyBtn').onclick = () => {
+        navigator.clipboard.writeText(`${q.display_symbol}: ${fmtPrice(q.price, q.currency)} (${fmtPct(q.change_pct)})`);
+        toast(t('copied'));
+      };
+      document.getElementById('readerBackdrop').classList.add('open');
+    };
+
+    function renderMarketRibbon() {
+      const m = state.data && state.data.markets;
+      if (!m || !m.indices || !m.indices.length) return '';
+
+      // Pick 6 iconic benchmarks: VN-INDEX, S&P 500, NASDAQ, GOLD, BTC, USD/VND
+      const wanted = ['VN-INDEX', 'VN30-ETF', 'S&P 500', 'NASDAQ', 'GOLD', 'BTC', 'USD/VND'];
+      const picks = m.indices.filter(q => wanted.includes(q.display_symbol)).slice(0, 6);
+
+      const tiles = picks.map((q, idx) => {
+        const isUp = q.change_pct >= 0;
+        const role = state.lang === 'vi' ? q.role_vi : q.role_en;
+        return `
+          <div class="ribbon-tile" onclick="openStockInspector('${esc(q.display_symbol)}')" role="button" tabindex="0">
+            <div class="ribbon-top">
+              <span class="ribbon-sym">${esc(q.display_symbol)}</span>
+              <span class="chg-pill ${isUp ? 'chg-up' : 'chg-down'}">${fmtPct(q.change_pct)}</span>
+            </div>
+            <div class="ribbon-role">${esc(role)}</div>
+            <div class="ribbon-mid">
+              <span class="ribbon-price">${fmtPrice(q.price, q.currency, true)}</span>
+            </div>
+            ${buildSparkSvg(q.sparkline, isUp, 150, 30, 'rib' + idx)}
+          </div>`;
+      }).join('');
+
+      return `
+        <section class="market-ribbon" aria-label="Market Pulse">
+          <div class="market-ribbon-head">
+            <strong style="color:var(--ink-primary);letter-spacing:0.05em">${t('mktPulseTitle')}</strong>
+            <button type="button" class="mini-btn" style="border-color:var(--rule-strong);color:var(--ink-primary);font-weight:600" onclick="jumpToMarkets()">${t('openFullMkt')}</button>
+          </div>
+          <div class="market-ribbon-grid">${tiles}</div>
+        </section>`;
+    }
+
+    function renderMarketsDesk() {
+      const m = state.data && state.data.markets;
+      const all = allMarketQuotes();
+      if (!m || !all.length) {
+        return `<div class="empty-panel">Market data unavailable.</div>`;
+      }
+
+      const total = all.length;
+      const up = m.advancing || 0;
+      const down = m.declining || 0;
+      const flat = Math.max(0, total - up - down);
+
+      const upPct = (up / total) * 100;
+      const flatPct = (flat / total) * 100;
+      const downPct = (down / total) * 100;
+
+      let verdict = t('moodMixed');
+      let verdictColor = 'var(--amber)';
+      if (upPct >= 58) { verdict = t('moodBull'); verdictColor = 'var(--pine)'; }
+      else if (upPct < 40) { verdict = t('moodBear'); verdictColor = 'var(--signal)'; }
+
+      const summaryTxt = t('moodSummaryTpl')
+        .replace('{up}', up)
+        .replace('{total}', total)
+        .replace('{down}', down);
+
+      // Sort gainers & losers
+      const sortedDesc = [...all].sort((a, b) => b.change_pct - a.change_pct);
+      const gainers = sortedDesc.filter(q => q.change_pct >= 0).slice(0, 5);
+      const losers = [...all].sort((a, b) => a.change_pct - b.change_pct).filter(q => q.change_pct < 0).slice(0, 5);
+      const maxAbs = Math.max(1.5, ...all.map(q => Math.abs(q.change_pct)));
+
+      const renderMoverRows = (items, isGain) => {
+        if (!items.length) {
+          return `<div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);padding:12px 0">—</div>`;
+        }
+        return items.map(q => {
+          const w = Math.min(100, Math.max(6, (Math.abs(q.change_pct) / maxAbs) * 100));
+          return `
+            <div class="mover-row" onclick="openStockInspector('${esc(q.display_symbol)}')">
+              <strong>${esc(q.display_symbol)}</strong>
+              <div class="mover-track">
+                <div class="${isGain ? 'mover-fill-up' : 'mover-fill-down'}" style="width:${w.toFixed(1)}%"></div>
+              </div>
+              <span class="${isGain ? 'up-color' : 'down-color'}" style="text-align:right;font-weight:600">${fmtPct(q.change_pct)}</span>
+            </div>`;
+        }).join('');
+      };
+
+      const groups = [
+        ['all', `${t('mktFilterAll')} (${all.length})`],
+        ['index', `${t('mktFilterIdx')} (${(m.indices || []).length})`],
+        ['vn', `${t('mktFilterVn')} (${(m.vn_stocks || []).length})`],
+        ['us', `${t('mktFilterUs')} (${(m.us_tech || []).length})`]
+      ];
+      const filterChips = groups.map(([val, lbl]) =>
+        `<button type="button" class="src-chip ${state.mktGroup === val ? 'active' : ''}" onclick="setMktGroup('${val}')">${esc(lbl)}</button>`
+      ).join('');
+
+      const pool = state.mktGroup === 'all' ? all : all.filter(q => q.group === state.mktGroup);
+      const filtered = pool.filter(q => matchesFilter(`${q.display_symbol} ${q.name} ${q.role_en} ${q.role_vi}`));
+
+      const cards = filtered.map((q, idx) => {
+        const isUp = q.change_pct >= 0;
+        const role = state.lang === 'vi' ? q.role_vi : q.role_en;
+        const span = (q.high_30d - q.low_30d) || 1;
+        const pos = Math.min(98, Math.max(2, ((q.price - q.low_30d) / span) * 100));
+        let posLabel = t('midRange');
+        if (pos >= 75) posLabel = t('nearHigh');
+        else if (pos <= 25) posLabel = t('nearLow');
+
+        const mSign = q.month_change_pct > 0 ? '+' : '';
+        return `
+          <article class="equity-card" onclick="openStockInspector('${esc(q.display_symbol)}')">
+            <div class="eq-head">
+              <div>
+                <div class="eq-sym">${esc(q.display_symbol)} <span class="eq-name">• ${esc(q.name)}</span></div>
+                <div class="eq-role">${esc(role)}</div>
+              </div>
+              <span class="chg-pill ${isUp ? 'chg-up' : 'chg-down'}">${fmtPct(q.change_pct)}</span>
+            </div>
+
+            <div class="eq-price-row">
+              <span class="eq-price">${fmtPrice(q.price, q.currency)}</span>
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:${q.month_change_pct >= 0 ? 'var(--pine)' : 'var(--signal)'}">
+                ${t('trend30d')} ${mSign}${q.month_change_pct.toFixed(1)}%
+              </span>
+            </div>
+
+            <div class="eq-chart-wrap">
+              ${buildSparkSvg(q.sparkline, isUp, 260, 50, 'eq' + idx)}
+            </div>
+
+            <div class="range-gauge">
+              <div class="range-bar">
+                <div class="range-dot" style="left:${pos.toFixed(1)}%"></div>
+              </div>
+              <div class="range-labels">
+                <span>${t('low30d')}: ${fmtPrice(q.low_30d, q.currency, true)}</span>
+                <strong style="color:var(--ink-secondary)">${esc(posLabel)}</strong>
+                <span>${t('high30d')}: ${fmtPrice(q.high_30d, q.currency, true)}</span>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      return `
+        <section class="mood-banner" aria-label="Market Sentiment">
+          <div>
+            <div class="cover-kicker">${t('moodKicker')}</div>
+            <h2 class="mood-verdict" style="color:${verdictColor}">${esc(verdict)}</h2>
+            <p class="mood-explain">${esc(summaryTxt)}</p>
+          </div>
+          <div class="breadth-box">
+            <div class="breadth-legend">
+              <strong class="up-color">▲ ${t('advancingLbl')}: ${up}</strong>
+              <span>● ${t('flatLbl')}: ${flat}</span>
+              <strong class="down-color">▼ ${t('decliningLbl')}: ${down}</strong>
+            </div>
+            <div class="breadth-bar">
+              <div class="breadth-up" style="width:${upPct.toFixed(1)}%"></div>
+              <div class="breadth-flat" style="width:${flatPct.toFixed(1)}%"></div>
+              <div class="breadth-down" style="width:${downPct.toFixed(1)}%"></div>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:0.69rem;color:var(--ink-muted)">
+              ${state.lang === 'vi' ? 'Nhấn vào bất kỳ mã nào bên dưới để mở biểu đồ chi tiết 30 ngày' : 'Click any ticker below to inspect its interactive 30-day trajectory'}
+            </div>
+          </div>
+        </section>
+
+        <section class="movers-grid" aria-label="Today Top Movers">
+          <div class="mover-col">
+            <div class="col-kicker up-color" style="margin-bottom:10px">${t('topGainers')}</div>
+            ${renderMoverRows(gainers, true)}
+          </div>
+          <div class="mover-col">
+            <div class="col-kicker down-color" style="margin-bottom:10px">${t('topLosers')}</div>
+            ${renderMoverRows(losers, false)}
+          </div>
+        </section>
+
+        <section class="newsroom-section" style="margin-top:24px">
+          <div class="newsroom-header">
+            <h2 class="newsroom-title">${t('mktBoardTitle')}</h2>
+            <div class="source-chips">${filterChips}</div>
+          </div>
+          <div class="equity-grid">${cards || `<div class="empty-panel" style="grid-column:1/-1">${t('noArticles')}</div>`}</div>
+        </section>
+      `;
+    }
 
     function renderWire() {
       if (!state.data) return;
+      const mktItems = allMarketQuotes().slice(0, 6).map(q => ({
+        src: `${q.display_symbol} ${q.change_pct >= 0 ? '▲' : '▼'}${q.change_pct > 0 ? '+' : ''}${q.change_pct.toFixed(2)}%`,
+        title: fmtPrice(q.price, q.currency, true),
+        url: q.detail_url
+      }));
       const items = [
-        ...state.data.world_news.slice(0, 5).map(w => ({ src: w.source, title: w.title, url: w.link })),
-        ...state.data.hacker_news.slice(0, 4).map(h => ({ src: `HN ▲${h.score}`, title: h.title, url: h.url })),
-        ...state.data.tech_news.slice(0, 4).map(t => ({ src: t.source, title: t.title, url: t.link }))
+        ...mktItems,
+        ...state.data.world_news.slice(0, 4).map(w => ({ src: w.source, title: w.title, url: w.link })),
+        ...state.data.hacker_news.slice(0, 3).map(h => ({ src: `HN ▲${h.score}`, title: h.title, url: h.url })),
+        ...state.data.tech_news.slice(0, 3).map(t => ({ src: t.source, title: t.title, url: t.link }))
       ];
       const html = items.map(i => `
         <a class="wire-item" href="${esc(i.url)}" target="_blank" rel="noopener">
@@ -1991,6 +2699,8 @@
       if (!state.data) return;
 
       const d = state.data;
+      const mktCount = allMarketQuotes().length;
+      document.getElementById('cMarkets').textContent = mktCount;
       document.getElementById('cWorld').textContent = d.world_news.length;
       document.getElementById('cTech').textContent = d.tech_news.length;
       document.getElementById('cHn').textContent = d.hacker_news.length;
@@ -2000,6 +2710,7 @@
 
       if (state.desk === 'frontpage') {
         main.innerHTML = `
+          ${renderMarketRibbon()}
           <div class="frontpage-grid">
             ${renderHnColumn(9)}
             ${renderCenterCover()}
@@ -2008,6 +2719,8 @@
           ${renderNewsroomSection(t('worldWireTitle'), d.world_news, state.worldSrc, 'setWorldSrc', 'src-badge-world', 3)}
           ${renderNewsroomSection(t('techDeskTitle'), d.tech_news, state.techSrc, 'setTechSrc', 'src-badge-tech', 2)}
         `;
+      } else if (state.desk === 'markets') {
+        main.innerHTML = renderMarketsDesk();
       } else if (state.desk === 'world') {
         main.innerHTML = renderNewsroomSection(t('worldAllTitle'), d.world_news, state.worldSrc, 'setWorldSrc', 'src-badge-world', 0);
       } else if (state.desk === 'tech') {

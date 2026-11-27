@@ -1,4 +1,5 @@
 mod feeds;
+mod markets;
 mod models;
 mod telegram;
 
@@ -98,6 +99,7 @@ async fn main() {
     let app = Router::new()
         .route("/", get(serve_index))
         .route("/api/briefing", get(api_briefing))
+        .route("/api/markets", get(api_markets))
         .route("/api/github", get(api_github))
         .route("/api/telegram/send", post(api_telegram_send))
         .with_state(state);
@@ -135,6 +137,11 @@ async fn api_briefing(
     let gh_lang = q.gh_lang.unwrap_or_else(|| "all".to_string());
     let data = build_or_get_briefing(&state, force, &gh_lang).await;
     (StatusCode::OK, Json(data))
+}
+
+async fn api_markets(State(state): State<AppState>) -> impl IntoResponse {
+    let overview = markets::fetch_market_overview(&state.client).await;
+    (StatusCode::OK, Json(overview))
 }
 
 async fn api_github(
@@ -213,11 +220,12 @@ async fn build_or_get_briefing(
         }
     }
 
-    let (world_news, tech_news, hacker_news, github_trending) = tokio::join!(
+    let (world_news, tech_news, hacker_news, github_trending, market_overview) = tokio::join!(
         feeds::fetch_world_news(&state.client),
         feeds::fetch_tech_news(&state.client),
         feeds::fetch_hacker_news(&state.client),
         feeds::fetch_github_trending(&state.client, gh_lang),
+        markets::fetch_market_overview(&state.client),
     );
 
     let generated_at = Local::now().format("%H:%M:%S — %d/%m/%Y").to_string();
@@ -232,6 +240,7 @@ async fn build_or_get_briefing(
         github_lang: gh_lang.to_string(),
         hot_topics,
         executive_bullets,
+        markets: market_overview,
         world_news,
         tech_news,
         hacker_news,
@@ -270,6 +279,11 @@ async fn export_static_site(state: &AppState, out_dir: &str) {
     fs::write(format!("{api_dir}/briefing.json"), briefing_json)
         .expect("Failed to write briefing.json");
 
+    let markets_json =
+        serde_json::to_string_pretty(&briefing.markets).expect("Failed to serialize markets.json");
+    fs::write(format!("{api_dir}/markets.json"), markets_json)
+        .expect("Failed to write markets.json");
+
     let lang_sets = [
         ("all", &briefing.github_trending),
         ("rust", &gh_rust),
@@ -292,8 +306,12 @@ async fn export_static_site(state: &AppState, out_dir: &str) {
     fs::write(format!("{out_dir}/index.html"), html).expect("Failed to write index.html");
     fs::write(format!("{out_dir}/.nojekyll"), "").expect("Failed to write .nojekyll");
 
+    let mkt_total = briefing.markets.indices.len()
+        + briefing.markets.vn_stocks.len()
+        + briefing.markets.us_tech.len();
     println!(
-        "Static edition ready: {} world, {} tech, {} HN, {} GitHub repos.",
+        "Static edition ready: {} market tickers, {} world, {} tech, {} HN, {} GitHub repos.",
+        mkt_total,
         briefing.world_news.len(),
         briefing.tech_news.len(),
         briefing.hacker_news.len(),

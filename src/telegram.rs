@@ -50,9 +50,24 @@ pub async fn send_briefing_to_telegram(
 fn format_telegram_digest(b: &BriefingResponse) -> String {
     let mut msg = String::with_capacity(3500);
     msg.push_str(&format!(
-        "☀️ <b>MORNING BRIEFING</b>\n<i>Cập nhật: {}</i>\n\n",
+        "☀️ <b>THE MORNING DISPATCH</b>\n<i>Updated: {}</i>\n\n",
         escape_html(&b.generated_at)
     ));
+
+    if !b.markets.indices.is_empty() {
+        msg.push_str("📈 <b>MARKET PULSE</b>\n");
+        for q in b.markets.indices.iter().take(5) {
+            let arrow = if q.change_pct >= 0.0 { "🟢 ▲" } else { "🔴 ▼" };
+            msg.push_str(&format!(
+                "• <b>{}</b>: {} ({} {:+.2}%)\n",
+                escape_html(&q.display_symbol),
+                q.price,
+                arrow,
+                q.change_pct
+            ));
+        }
+        msg.push('\n');
+    }
 
     msg.push_str("🌍 <b>TIN TỨC QUỐC TẾ</b>\n");
     for (i, item) in b.world_news.iter().take(4).enumerate() {

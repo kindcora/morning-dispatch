@@ -7,11 +7,42 @@ pub struct BriefingResponse {
     pub github_lang: String,
     pub hot_topics: Vec<TopicPulse>,
     pub executive_bullets: Vec<String>,
+    pub markets: MarketOverview,
     pub world_news: Vec<NewsItem>,
     pub tech_news: Vec<NewsItem>,
     pub hacker_news: Vec<HnStory>,
     pub github_trending: Vec<GithubRepo>,
     pub telegram_configured: bool,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct MarketOverview {
+    pub advancing: usize,
+    pub declining: usize,
+    pub unchanged: usize,
+    pub indices: Vec<StockQuote>,
+    pub vn_stocks: Vec<StockQuote>,
+    pub us_tech: Vec<StockQuote>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StockQuote {
+    pub symbol: String,
+    pub display_symbol: String,
+    pub name: String,
+    pub role_en: String,
+    pub role_vi: String,
+    pub group: String,
+    pub currency: String,
+    pub price: f64,
+    pub change: f64,
+    pub change_pct: f64,
+    pub month_change_pct: f64,
+    pub low_30d: f64,
+    pub high_30d: f64,
+    pub sparkline: Vec<f64>,
+    pub dates: Vec<String>,
+    pub detail_url: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

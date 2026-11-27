@@ -313,7 +313,11 @@ pub async fn fetch_hacker_news(client: &Client) -> Vec<HnStory> {
     }
 
     let mut ranked = Vec::new();
-    while let Some(Ok((rank, Some(item)))) = set.join_next().await {
+    while let Some(res) = set.join_next().await {
+        let (rank, item) = match res {
+            Ok((r, Some(i))) => (r, i),
+            _ => continue,
+        };
         if let Some(title) = item.title {
             let hn_url = format!("https://news.ycombinator.com/item?id={}", item.id);
             let target_url = item.url.clone().unwrap_or_else(|| hn_url.clone());
